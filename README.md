@@ -27,6 +27,25 @@ This tweak enables loudness equalization on Linux which is inexplicably missing 
 - Enable `Launch Service at System Startup`
 - Close Easy Effects
 
+On Artix linux, Linux Studio Plugins will need to be installed separately.
+
+ Append to the end of /etc/pacman.conf
+ 
+```bash
+[extra]
+Include = /etc/pacman.d/mirrorlist-arch
+
+[multilib]
+Include = /etc/pacman.d/mirrorlist-arch
+```
+Then install
+
+```bash
+sudo sed -i '/^\[extra\]$/d; /^\[multilib\]$/d; /^Include = \/etc\/pacman.d\/mirrorlist-arch$/d' /etc/pacman.d/mirrorlist-arch
+sudo pacman -Sy
+sudo pacman -S lsp-plugins-lv2
+```
+
 ## Docker and QEMU don't work well together
 
 This tweak fixes NAT related issues with QEMU if Docker is also installed on the same machine.
