@@ -139,7 +139,7 @@ nano ~/.config/kitty/kitty.conf
 
 Enter the following in the config file
 ```
-font_family      Maple Mono NF
+font_family      JetBrainsMono Nerd Font
 font_size        10.0
 bold_font        auto
 italic_font      auto
