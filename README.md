@@ -94,6 +94,17 @@ sudo usermod -aG libvirt,kvm $(whoami)
 newgrp libvirt
 ```
 
+If you enabled UFW, you will need to add following rules to allow for networking to work properly inside the vm
+
+```bash
+# DHCP and DNS from the VM to the host's dnsmasq
+sudo ufw allow in on virbr0 to any port 67 proto udp
+sudo ufw allow in on virbr0 to any port 53
+
+# VM traffic forwarded out to the internet
+sudo ufw route allow in on virbr0
+```
+
 
 ## Install and customize Kitty
 
