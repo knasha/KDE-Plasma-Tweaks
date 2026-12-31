@@ -9,6 +9,13 @@ echo 'install_items+=/etc/modprobe.d/hid_apple.conf' | sudo tee /etc/dracut.conf
 sudo dracut --force
 sudo reboot
 ```
+## Laptop audio doesn't work but BT Audio does.
+If your machine uses Intel SOF (Sound Open Firmware) you also need these:
+
+```bash
+sudo pacman -S sof-firmware alsa-utils alsa-ucm-conf
+sudo reboot
+```
 
 ## Easy Effects - Loudness Equalization on Linux
 
